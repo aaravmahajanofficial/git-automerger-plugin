@@ -9,7 +9,16 @@ fun Git.checkoutBranch(branch: String) {
 }
 
 fun Git.checkoutMaster() {
-    checkoutBranch("master")
+    // Handle both old "master" and new "main" default branch names
+    val branches = branchList().call().map { it.name }
+    when {
+        branches.any { it == "refs/heads/master" } -> checkoutBranch("master")
+        branches.any { it == "refs/heads/main" } -> checkoutBranch("main")
+        else -> {
+            // If neither exists, create a master branch from the current HEAD
+            checkout().setCreateBranch(true).setName("master").call()
+        }
+    }
 }
 
 fun Git.createRelease(version: String) {

@@ -155,7 +155,7 @@ class AutoMerger(autoMergerBuilder: AutoMergerBuilder) {
                 .forEach { ref ->
                     val branchName = ref.name.removePrefix(gitRefPath)
 
-                    if (!branchName.matches(branchPatternRegex) && branchName != MASTER) {
+                    if (!branchName.matches(branchPatternRegex) && !isDefaultBranch(branchName)) {
                         return@forEach
                     }
 
@@ -194,20 +194,37 @@ class AutoMerger(autoMergerBuilder: AutoMergerBuilder) {
                     }
                 }
         }
-        return git.branchList().call()
-            .flatMap { ref ->
+
+        // Get all local branches
+        val allBranches = git.branchList().call()
+
+        // Get release branches and sort them by version
+        val releaseBranches = allBranches
+            .mapNotNull { ref ->
                 val name = ref.name.removePrefix("refs/heads/")
                 val matches = branchPatternRegex.matchEntire(name)
-                if (matches == null) {
-                    emptyList()
-                } else {
+                if (matches != null) {
                     val version = ComparableVersion(matches.groups[1]!!.value)
-                    listOf(ref to version)
+                    ref to version
+                } else {
+                    null
                 }
             }
             .sortedBy { it.second }
             .map { it.first }
-            .plus(git.branchList().call().filter { it.name.endsWith(MASTER) }.take(1))
+
+        // Get the default branch (master or main)
+        val defaultBranch = allBranches.find {
+            isDefaultBranch(it.name.removePrefix("refs/heads/"))
+        }
+
+        // Return release branches followed by default branch
+        // The order should be: lowest version -> highest version -> master
+        return if (defaultBranch != null) {
+            releaseBranches + defaultBranch
+        } else {
+            releaseBranches
+        }
     }
 
     private fun canFastForward(branchName: String): Boolean {
@@ -231,7 +248,7 @@ class AutoMerger(autoMergerBuilder: AutoMergerBuilder) {
         config.save()
     }
 
-    companion object {
-        private const val MASTER = "master"
+    private fun isDefaultBranch(branchName: String): Boolean {
+        return branchName == "master" || branchName == "main"
     }
 }

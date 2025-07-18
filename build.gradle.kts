@@ -1,21 +1,14 @@
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-
 plugins {
-    kotlin("jvm") version "1.6.0" apply false
+    kotlin("jvm") version "2.2.0" apply false
+    id("io.github.aaravmahajanofficial.jenkins-gradle-convention-plugin") version "0.1.3-alpha"
 }
 
 allprojects {
     repositories {
         mavenCentral()
-        maven { setUrl("https://jitpack.io") }
-    }
-
-    tasks.withType<KotlinCompile> {
-        kotlinOptions.jvmTarget = "1.8"
-    }
-
-    tasks.withType<JavaCompile> {
-        sourceCompatibility = "1.8"
-        targetCompatibility = "1.8"
+        gradlePluginPortal()
+        maven { url = uri("https://jitpack.io") }
+        maven { url = uri("https://repo.jenkins-ci.org/public/") }
+        maven { url = uri("https://repo.jenkins-ci.org/releases/") }
     }
 }

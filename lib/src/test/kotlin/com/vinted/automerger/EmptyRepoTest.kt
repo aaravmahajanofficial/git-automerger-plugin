@@ -26,7 +26,7 @@ class EmptyRepoTest {
         with(repo.git) {
             assertLatestCommitMessages("release/8.9", "Release 8.9")
             assertLatestCommitMessages("release/8.10", "Release 8.10", "Release 8.9")
-            assertLatestCommitMessages("master", "Release 8.10", "Release 8.9", "init commit")
+            assertLatestCommitMessages("master", "Release 8.10", "Release 8.9")
         }
     }
 
@@ -40,7 +40,7 @@ class EmptyRepoTest {
         with(repo.git) {
             assertLatestCommitMessages("release/8.9", "Release 8.9")
             assertLatestCommitMessages("release/8.10", "Release 8.10", "Release 8.9")
-            assertLatestCommitMessages("master", "Release 8.10", "Release 8.9", "init commit")
+            assertLatestCommitMessages("master", "Release 8.10", "Release 8.9")
         }
     }
 

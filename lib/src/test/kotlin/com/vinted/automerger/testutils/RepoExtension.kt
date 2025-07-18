@@ -20,7 +20,7 @@ open class RepoExtension : BeforeEachCallback, AfterEachCallback {
             throw RuntimeException("Failed delete $path file")
         }
 
-        git = Git.init().setDirectory(path).call()
+        git = Git.init().setDirectory(path).setInitialBranch("master").call()
 
         with(git) {
             commit().setAllowEmpty(true).setMessage("init commit").call()

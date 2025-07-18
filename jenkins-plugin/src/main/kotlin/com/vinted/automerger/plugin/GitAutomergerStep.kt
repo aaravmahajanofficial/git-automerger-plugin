@@ -78,6 +78,8 @@ class GitAutomergerStep @DataBoundConstructor constructor() : Builder(), SimpleB
         }
     }
 
+    @Deprecated("Overrides deprecated member")
+    @Suppress("DEPRECATION")
     override fun perform(run: Run<*, *>, workspace: FilePath, launcher: Launcher, listener: TaskListener) {
         val builder = AutoMergerBuilder()
             .releaseBranchPattern(releaseBranchPattern)

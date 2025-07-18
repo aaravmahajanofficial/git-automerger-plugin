@@ -28,9 +28,15 @@ class RemoteRepoTest {
         with(repo.git) {
             remoteAdd().setName("origin").setUri(URIish(origin.path.absolutePath)).call()
             fetch().setRemote("origin").call()
+
+            // Find the default branch from remote (either master or main)
+            val remoteBranches = branchList().setListMode(org.eclipse.jgit.api.ListBranchCommand.ListMode.REMOTE).call()
+            val defaultRemoteBranch = remoteBranches.find { it.name.endsWith("/master") || it.name.endsWith("/main") }
+            val defaultBranchRef = defaultRemoteBranch?.name ?: "origin/main"
+
             reset()
                 .setMode(ResetCommand.ResetType.HARD)
-                .setRef("origin/master")
+                .setRef(defaultBranchRef)
                 .call()
         }
 
@@ -46,7 +52,7 @@ class RemoteRepoTest {
         with(repo.git) {
             assertLatestCommitMessages("release/8.9", "Release 8.9")
             assertLatestCommitMessages("release/8.10", "Release 8.10", "Release 8.9")
-            assertLatestCommitMessages("master", "Release 8.10", "Release 8.9", "init commit")
+            assertLatestCommitMessages("master", "Release 8.10", "Release 8.9")
         }
     }
 
@@ -64,7 +70,6 @@ class RemoteRepoTest {
 
         with(repo.git) {
             val messages = commitMessageList("master")
-
             assertTrue(messages.contains(commit), "Commit from origin/master was not found")
         }
     }

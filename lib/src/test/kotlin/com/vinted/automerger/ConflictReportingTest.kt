@@ -3,6 +3,7 @@ package com.vinted.automerger
 import com.vinted.automerger.testutils.DefaultRepoExtension
 import com.vinted.automerger.testutils.RepoExtension
 import com.vinted.automerger.testutils.setCurrentStageTo
+import com.vinted.automerger.testutils.checkoutMaster
 import org.eclipse.jgit.revwalk.RevCommit
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
@@ -42,7 +43,7 @@ class ConflictReportingTest {
             add().addFilepattern(".").call()
             author3Commit = commit().setMessage("Change b").setAuthor(author3, "$author3@gmail.com").call()
 
-            checkout().setName("master").call()
+            checkoutMaster()
             setCurrentStageTo(testData.resolve("change-a"))
             add().addFilepattern(".").call()
             author2Commit = commit().setMessage("Change a").setAuthor(author2, "$author2@gmail.com").call()

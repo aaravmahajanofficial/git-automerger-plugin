@@ -11,9 +11,10 @@ import org.kohsuke.stapler.QueryParameter
 /**
  * This class is only wrapper to [MergeRule] for Jenkins data-bounding.
  */
+@Suppress("DEPRECATION")
 data class JenkinsMergeRule @DataBoundConstructor constructor(
     val path: String,
-    val resolution: Resolution
+    val resolution: Resolution,
 ) : AbstractDescribableImpl<JenkinsMergeRule>() {
 
     fun toMergeConfig() = MergeRule(path, resolution)

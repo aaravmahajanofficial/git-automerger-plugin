@@ -1,33 +1,21 @@
 plugins {
     kotlin("jvm")
     kotlin("kapt")
-}
-
-tasks {
-    "test"(Test::class) {
-        useJUnitPlatform()
-        reports {
-            html.isEnabled = true
-        }
-        jvmArgs("-Dorg.slf4j.simpleLogger.defaultLogLevel=debug")
-    }
+    id("io.github.aaravmahajanofficial.jenkins-gradle-convention-plugin")
 }
 
 dependencies {
-    implementation(kotlin("stdlib-jdk8"))
-    implementation("org.eclipse.jgit:org.eclipse.jgit:${Versions.jgit}")
-    implementation("org.apache.maven:maven-artifact:3.6.1")
-    implementation("org.slf4j:slf4j-api:${Versions.slf4j}")
-    runtimeOnly("org.slf4j:slf4j-simple:${Versions.slf4j}")
+    implementation("org.slf4j:slf4j-api")
+    runtimeOnly("org.slf4j:slf4j-simple")
 
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${Versions.junit5Version}")
-    testImplementation("org.junit.jupiter:junit-jupiter-api:${Versions.junit5Version}")
-    testImplementation("org.junit.jupiter:junit-jupiter-params:${Versions.junit5Version}")
-    testImplementation("lt.neworld:kupiter:${Versions.kupiter}")
+    implementation("org.apache.maven:maven-artifact:3.6.1")
+    testImplementation("lt.neworld:kupiter:1.0.0")
     testImplementation("com.google.auto.service:auto-service:1.0-rc5")
+
     kaptTest("com.google.auto.service:auto-service:1.0-rc5")
 }
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
+tasks.test {
+    useJUnitPlatform()
+    jvmArgs("-Dorg.slf4j.simpleLogger.defaultLogLevel=debug")
 }

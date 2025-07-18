@@ -15,6 +15,8 @@ class GitAutomergerDescriptor : BuildStepDescriptor<Builder>(GitAutomergerStep::
         return true
     }
 
+    @Deprecated("Overrides deprecated member")
+    @Suppress("DEPRECATION")
     override fun newInstance(req: StaplerRequest?, formData: JSONObject): Builder {
         if (req == null) throw AssertionError("req should be always not-null")
 
@@ -25,6 +27,8 @@ class GitAutomergerDescriptor : BuildStepDescriptor<Builder>(GitAutomergerStep::
         return "Git automerge"
     }
 
+    @Deprecated("Overrides deprecated member")
+    @Suppress("DEPRECATION")
     override fun configure(req: StaplerRequest, json: JSONObject): Boolean {
         save()
         return true
