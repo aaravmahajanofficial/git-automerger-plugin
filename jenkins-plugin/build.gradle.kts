@@ -14,24 +14,18 @@ description =
 jenkinsConvention {
     artifactId = "git-automerger"
     homePage = uri("https://github.com/aaravmahajanofficial/jenkins-gradle-convention-plugin")
-
-    quality {
-        jacoco {
-            enabled = false
-        }
-        kover {
-            enabled = false
-        }
-        detekt {
-            enabled = false
-        }
-    }
 }
 
 dependencies {
     implementation(project(":lib"))
     implementation("com.vinted:slf4j-streamadapter:1.0.0")
     kapt("net.java.sezpoz:sezpoz:1.13")
+}
+
+tasks.withType<KotlinCompile> {
+    compilerOptions {
+        allWarningsAsErrors = false
+    }
 }
 
 kapt {
@@ -45,10 +39,4 @@ tasks.withType(KaptTask::class.java).all {
 
 tasks.withType(KaptGenerateStubsTask::class.java).all {
     outputs.upToDateWhen { false }
-}
-
-tasks.withType<KotlinCompile> {
-    compilerOptions {
-        allWarningsAsErrors = false
-    }
 }
