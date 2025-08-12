@@ -3,7 +3,6 @@ import org.jetbrains.kotlin.gradle.internal.KaptTask
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    kotlin("jvm")
     kotlin("kapt")
     id("io.github.aaravmahajanofficial.jenkins-gradle-convention-plugin")
 }
@@ -41,10 +40,9 @@ tasks.withType(KaptGenerateStubsTask::class.java).all {
     outputs.upToDateWhen { false }
 }
 
-
 // Checkmarx Dependencies
 
-//dependencies {
+// dependencies {
 //
 //
 //    implementation(project(":lib"))
@@ -87,4 +85,4 @@ tasks.withType(KaptGenerateStubsTask::class.java).all {
 //    compileOnly("org.json:json:20231013")
 //    compileOnly("com.google.code.gson:gson:2.8.9")
 //    testImplementation(kotlin("test"))
-//}
+// }

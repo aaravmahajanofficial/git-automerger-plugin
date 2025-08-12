@@ -15,10 +15,9 @@ dependencyResolutionManagement {
     }
     versionCatalogs {
         create("libs") {
-            from("io.github.aaravmahajanofficial:version-catalog:0.1.3-alpha")
+            from("io.github.aaravmahajanofficial:version-catalog:0.2.3")
         }
     }
 }
 
 include("lib", "jenkins-plugin")
-
