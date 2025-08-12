@@ -7,12 +7,11 @@ plugins {
     id("io.github.aaravmahajanofficial.jenkins-gradle-convention-plugin")
 }
 
-description =
-    "The main purpose of this plugin is to ensure that all newer versions include all the changes from older versions."
+description = "The main purpose of this plugin is to ensure that all newer versions include all the changes from older versions."
 
 jenkinsConvention {
-    artifactId = "git-automerger"
-    homePage = uri("https://github.com/aaravmahajanofficial/jenkins-gradle-convention-plugin")
+    artifactId = "git-automerger" // (default: projectName.removePrefix("jenkins-").removeSuffix("-plugin"))
+    homePage = uri("https://github.com/aaravmahajanofficial/jenkins-gradle-convention-plugin") // (default: "https://github.com/jenkinsci/${artifactId.get()}")
 }
 
 dependencies {
@@ -40,6 +39,8 @@ tasks.withType(KaptGenerateStubsTask::class.java).all {
     outputs.upToDateWhen { false }
 }
 
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // Checkmarx Dependencies
 
 // dependencies {
