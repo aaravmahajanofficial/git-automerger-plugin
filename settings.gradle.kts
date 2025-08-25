@@ -13,11 +13,6 @@ dependencyResolutionManagement {
         mavenLocal()
         mavenCentral()
     }
-    versionCatalogs {
-        create("libs") {
-            from("io.github.aaravmahajanofficial:version-catalog:0.2.3")
-        }
-    }
 }
 
 include("lib", "jenkins-plugin")
