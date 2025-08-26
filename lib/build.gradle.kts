@@ -1,6 +1,6 @@
 plugins {
     kotlin("jvm")
-    id("io.github.aaravmahajanofficial.jenkins-gradle-convention-plugin")
+    kotlin("kapt")
 }
 
 dependencies {
@@ -12,8 +12,10 @@ dependencies {
     testImplementation("com.google.auto.service:auto-service:1.0-rc5")
 
     implementation("org.eclipse.jgit:org.eclipse.jgit:7.3.0.202506031305-r")
+    kaptTest("com.google.auto.service:auto-service:1.0-rc5")
 }
 
-tasks.test {
-    jvmArgs("-Dorg.slf4j.simpleLogger.defaultLogLevel=debug")
+// temporary fix for old plugins, not using explicitApi()
+kotlin {
+    explicitApi = null
 }
